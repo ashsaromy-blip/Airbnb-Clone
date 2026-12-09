@@ -1,0 +1,199 @@
+<style>
+  .nb-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #EBEBEB;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .nb-nav {
+    max-width: 1280px;
+    margin: 0 auto;
+    min-height: 80px;
+    padding: 12px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  /* Logo */
+  .nb-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #FF385C;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+
+  .nb-logo:hover { opacity: 0.85; transform: scale(1.03); }
+
+  /* Link group */
+  .nb-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px;
+    border: 1px solid #EBEBEB;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .nb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    color: #444444;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  .nb-link:hover { background: #F7F7F7; }
+
+  .nb-link.active {
+    background: #F7F7F7;
+    color: #FF385C;
+    box-shadow: inset 0 0 0 1px #EBEBEB;
+  }
+
+  /* Right-side actions */
+  .nb-actions { display: flex; align-items: center; gap: 12px; }
+
+  .nb-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid #DDDDDD;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #444444;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+
+  .nb-btn-outline:hover {
+    background: #F7F7F7;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .nb-btn-outline.active { color: #FF385C; border-color: #FF385C; }
+
+  .nb-btn-logout:hover {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+    box-shadow: none;
+  }
+
+  .nb-signup {
+    padding: 10px 18px;
+    border-radius: 999px;
+    color: #444444;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease;
+  }
+
+  .nb-signup:hover { background: #F7F7F7; }
+  .nb-signup.active { color: #FF385C; }
+
+  @media (max-width: 640px) {
+    .nb-nav { padding: 12px 16px; justify-content: center; }
+    .nb-link { padding: 9px 13px; }
+  }
+</style>
+
+<header class="nb-header">
+  <nav class="nb-nav">
+
+    <!-- Airbnb Logo -->
+    <a href="/" class="nb-logo">
+      <i class="fa-brands fa-airbnb"></i>
+      <span>airbnb</span>
+    </a>
+
+    <!-- Navigation Links -->
+    <% if (isLoggedIn) { %>
+
+      <% if (user && user.userType === 'guest') { %>
+
+        <!-- Guest Navigation -->
+        <div class="nb-links">
+          <a href="/homes" class="nb-link <%= currentPage === 'Home' ? 'active' : '' %>">
+            <i class="fa-solid fa-house"></i> Homes
+          </a>
+
+          <a href="/favourites" class="nb-link <%= currentPage === 'favourites' ? 'active' : '' %>">
+            <i class="fa-solid fa-heart"></i> Favourites
+          </a>
+
+          <a href="/bookings" class="nb-link <%= currentPage === 'Bookings' ? 'active' : '' %>">
+            <i class="fa-solid fa-calendar-check"></i> Bookings
+          </a>
+        </div>
+
+      <% } else if (user && user.userType === 'host') { %>
+
+        <!-- Host Navigation -->
+        <div class="nb-links">
+          <a href="/host/add-home" class="nb-link <%= currentPage === 'addHome' ? 'active' : '' %>">
+            <i class="fa-solid fa-plus"></i> Add Home
+          </a>
+
+          <a href="/host/host-home-list" class="nb-link <%= currentPage === 'host-homes' ? 'active' : '' %>">
+            <i class="fa-solid fa-building"></i> Host Homes
+          </a>
+        </div>
+
+      <% } %>
+
+      <!-- Logged-in Actions -->
+      <div class="nb-actions">
+        <form action="/logout" method="POST" style="margin:0;">
+          <button type="submit" class="nb-btn-outline nb-btn-logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+          </button>
+        </form>
+      </div>
+
+    <% } else { %>
+
+      <!-- Actions (Not Logged In) -->
+      <div class="nb-actions">
+        <a href="/signup" class="nb-signup <%= currentPage === 'signup' ? 'active' : '' %>">
+          Sign Up
+        </a>
+
+        <a href="/login" class="nb-btn-outline <%= currentPage === 'login' ? 'active' : '' %>">
+          <i class="fa-solid fa-user"></i>
+          Login
+        </a>
+      </div>
+
+    <% } %>
+
+  </nav>
+</header>

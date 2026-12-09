@@ -1,0 +1,295 @@
+<%- include('../partial/head') %>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Airbnb Cereal VF', Circular, 'Figtree', -apple-system, Roboto, 'Helvetica Neue', sans-serif;
+    color: #222222;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero */
+  .ab-hero {
+    position: relative;
+    text-align: center;
+    padding: 64px 24px;
+    margin-bottom: 56px;
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255, 56, 92, 0.12), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(227, 28, 95, 0.10), transparent 45%),
+      #F7F7F7;
+  }
+
+  .ab-hero-pill {
+    display: inline-block;
+    padding: 6px 16px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #FF385C;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .ab-hero h2 {
+    margin: 0;
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #222222;
+  }
+
+  .ab-hero h2 span { color: #FF385C; }
+
+  .ab-hero p {
+    margin: 14px auto 0;
+    max-width: 480px;
+    font-size: 18px;
+    color: #6A6A6A;
+  }
+
+  /* Section heading */
+  .ab-section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin: 0 auto 28px;
+    max-width: 1216px;
+  }
+
+  .ab-section-head h3 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .ab-section-head p {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: #6A6A6A;
+  }
+
+  .ab-section-head::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    border-radius: 999px;
+    background: #FF385C;
+    align-self: center;
+  }
+
+  /* Grid */
+  .ab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 280px);
+    gap: 40px 32px;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Card */
+  .ab-card {
+    width: 280px;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #EBEBEB;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+
+  .ab-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+  }
+
+  .ab-img-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #F7F7F7;
+  }
+
+  .ab-img-link img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: transform .5s ease;
+  }
+
+  .ab-card:hover .ab-img-link img { transform: scale(1.06); }
+
+  .ab-img-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 70px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.25), transparent);
+    pointer-events: none;
+  }
+
+  .ab-rating {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.95);
+    font-size: 13px;
+    font-weight: 700;
+    color: #222222;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .ab-rating i { color: #FF385C; font-style: normal; }
+
+  .ab-body { padding: 16px 18px 20px; }
+
+  .ab-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 22px;
+    color: #222222;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ab-muted { color: #6A6A6A; }
+
+  .ab-location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 4px 0 0;
+    font-size: 14px;
+  }
+
+  .ab-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed #E5E5E5;
+    font-size: 14px;
+    color: #6A6A6A;
+  }
+
+  .ab-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #222222;
+  }
+
+  .ab-btn {
+    display: block;
+    margin-top: 16px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FF385C, #E31C5F);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .ab-btn:hover {
+    background: linear-gradient(135deg, #E31C5F, #E31C5F);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(255, 56, 92, 0.3);
+  }
+
+  .ab-empty {
+    text-align: center;
+    padding: 64px 24px;
+    border: 2px dashed #E5E5E5;
+    border-radius: 20px;
+    background: #F7F7F7;
+  }
+
+  @media (max-width: 600px) {
+    .ab-hero { padding: 44px 18px; border-radius: 20px; }
+    .ab-hero h2 { font-size: 32px; }
+    .ab-section-head::after { display: none; }
+  }
+</style>
+</head>
+
+<body class="bg-white">
+  <%- include('../partial/nav') %>
+
+  <main class="max-w-7xl mx-auto px-6 py-10">
+
+    <section class="ab-hero">
+      <span class="ab-hero-pill">✨ Stays you'll love</span>
+      <h2>Welcome to <span>Airbnb</span></h2>
+      <p>Find a place that feels like home.</p>
+    </section>
+
+    <% const topRatedHomes = [...registeredHomes]
+      .sort((a, b) => Number(b.rating) - Number(a.rating))
+      .slice(0, 6); %>
+
+    <% if (topRatedHomes.length === 0) { %>
+      <div class="ab-empty mb-8">
+        <p class="text-lg ab-muted" style="margin:0;">No homes available yet.</p>
+      </div>
+    <% } else { %>
+
+      <div class="ab-section-head">
+        <div>
+          <h3>Top rated homes</h3>
+          <p>Guest favourites with the best reviews</p>
+        </div>
+      </div>
+
+      <ul class="ab-grid">
+        <% topRatedHomes.forEach(home => { %>
+          <li class="ab-card">
+            <a href="/homes/<%= home._id %>" class="ab-img-link">
+              <span class="ab-rating"><i>★</i> <%= home.rating %></span>
+              <img
+                src="<%= home.photo || home.photoUrl %>"
+                alt="<%= home.houseName || home.housename || 'Home' %>"
+                onerror="this.onerror=null; this.src='/images/house6.png';"
+              >
+            </a>
+
+            <div class="ab-body">
+              <h4 class="ab-title">
+                <%= home.housename || home.houseName %>
+              </h4>
+
+              <p class="ab-muted ab-location">
+                📍 <%= home.location %>
+              </p>
+
+              <p class="ab-price-row">
+                <span class="ab-price">₹<%= home.price %></span> / night
+              </p>
+
+              <a href="/homes/<%= home._id %>" class="ab-btn">Book Now</a>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+    
+  </main>
+  <%- include('../partial/footer') %>
+</body>
+</html>

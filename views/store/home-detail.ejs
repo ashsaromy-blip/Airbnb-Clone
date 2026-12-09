@@ -1,0 +1,331 @@
+<%- include('../partial/head') %>
+
+<style>
+  body {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #fff1f2, #ffffff 50%, #f9fafb);
+  }
+
+  .hd-wrap {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* Breadcrumb */
+  .hd-crumb {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  .hd-crumb a { color: #6b7280; text-decoration: none; transition: color .2s; }
+  .hd-crumb a:hover { color: #ef4444; }
+  .hd-crumb .sep { margin: 0 8px; }
+  .hd-crumb .current { color: #1f2937; font-weight: 500; }
+
+  /* Heading */
+  .hd-title {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #111827;
+  }
+
+  .hd-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0 32px;
+  }
+
+  .hd-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .hd-pill.rating {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #b45309;
+    font-weight: 600;
+  }
+
+  /* Layout */
+  .hd-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .hd-left { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+
+  /* Hero image */
+  .hd-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    background: #f3f4f6;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .hd-hero img {
+    display: block;
+    width: 100%;
+    height: 416px;
+    object-fit: cover;
+    transition: transform .8s ease;
+  }
+
+  .hd-hero:hover img { transform: scale(1.05); }
+
+  .hd-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 55%);
+    pointer-events: none;
+  }
+
+  .hd-hero-tag {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    z-index: 2;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .hd-hero-rating {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 2;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2937;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .hd-hero-rating span { color: #ef4444; }
+
+  /* About */
+  .hd-card {
+    background: #ffffff;
+    border: 1px solid #f3f4f6;
+    border-radius: 28px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    padding: 32px;
+  }
+
+  .hd-card h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .hd-accent {
+    width: 48px;
+    height: 4px;
+    margin: 8px 0 18px;
+    border-radius: 999px;
+    background: #ef4444;
+  }
+
+  .hd-card p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #4b5563;
+  }
+
+  /* Price card */
+  .hd-aside {
+    position: sticky;
+    top: 96px;
+    background: #ffffff;
+    border: 1px solid #f3f4f6;
+    border-radius: 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 28px;
+    overflow: hidden;
+  }
+
+  .hd-aside::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(to right, #ef4444, #fb7185);
+  }
+
+  .hd-price-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 6px;
+  }
+
+  .hd-label {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9ca3af;
+  }
+
+  .hd-price {
+    margin: 4px 0 0;
+    font-size: 38px;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.1;
+  }
+
+  .hd-price small {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+  }
+
+  .hd-guest { margin: 4px 0 0; font-size: 18px; font-weight: 700; color: #b45309; text-align: right; }
+
+  .hd-divider {
+    border: 0;
+    border-top: 1px dashed #e5e7eb;
+    margin: 24px 0;
+  }
+
+  .hd-actions { display: flex; flex-direction: column; gap: 12px; }
+
+  .hd-back {
+    display: block;
+    box-sizing: border-box;
+    padding: 13px 20px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #1f2937;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+  }
+
+  .hd-back:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  @media (max-width: 900px) {
+    .hd-grid { grid-template-columns: 1fr; }
+    .hd-aside { position: static; }
+    .hd-hero img { height: 300px; }
+    .hd-title { font-size: 30px; }
+    .hd-card { padding: 24px; }
+  }
+</style>
+</head>
+
+<body>
+  <%- include('../partial/nav') %>
+
+  <main class="hd-wrap">
+
+    <!-- Breadcrumb -->
+    <nav class="hd-crumb">
+      <a href="/homes">Homes</a>
+      <span class="sep">/</span>
+      <span class="current"><%= home.houseName %></span>
+    </nav>
+
+    <!-- Property heading -->
+    <h1 class="hd-title"><%= home.houseName %></h1>
+
+    <div class="hd-meta">
+      <span class="hd-pill">📍 <%= home.location %></span>
+      <span class="hd-pill rating">⭐ <%= home.rating %> / 5</span>
+    </div>
+
+    <div class="hd-grid">
+
+      <!-- Left: image + about -->
+      <div class="hd-left">
+
+        <!-- Hero image -->
+        <div class="hd-hero">
+          <span class="hd-hero-rating"><span>★</span> <%= home.rating %></span>
+          <img
+            src="<%= home.photo || home.photoUrl %>"
+            alt="<%= home.houseName %>"
+            onerror="this.onerror=null; this.src='/images/house6.png';"
+          />
+          <div class="hd-hero-tag">📍 <%= home.location %></div>
+        </div>
+
+        <!-- About -->
+        <section class="hd-card">
+          <h2>About this place</h2>
+          <div class="hd-accent"></div>
+          <p><%= home.description || 'A comfortable place to stay.' %></p>
+        </section>
+      </div>
+
+      <!-- Right: booking card -->
+      <aside class="hd-aside">
+
+        <div class="hd-price-row">
+          <div>
+            <p class="hd-label">Price per night</p>
+            <p class="hd-price">₹<%= home.price %></p>
+          </div>
+
+          <div>
+            <p class="hd-label" style="text-align:right;">Guest rating</p>
+            <p class="hd-guest">⭐ <%= home.rating %></p>
+          </div>
+        </div>
+
+        <hr class="hd-divider" />
+
+        <!-- Action buttons -->
+        <div class="hd-actions">
+          <div>
+            <%- include('../partial/favourite') %>
+          </div>
+
+          <a href="/homes" class="hd-back">← Back to Homes</a>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+</body>
+</html>

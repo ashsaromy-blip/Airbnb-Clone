@@ -1,0 +1,90 @@
+<%- include('../partial/head') %>
+
+<style>
+  body { min-height: 100vh; background: #f3f4f6; }
+
+  .bk-wrap { max-width: 560px; margin: 64px auto; padding: 0 20px; }
+
+  .bk-card {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 56px 40px 48px;
+    background: #ffffff;
+    border: 1px solid #f3f4f6;
+    border-radius: 28px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09);
+  }
+
+  .bk-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(to right, #dc2626, #fb7185);
+  }
+
+  .bk-card::after {
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: #fee2e2;
+    filter: blur(50px);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .bk-card > * { position: relative; z-index: 1; }
+
+  .bk-icon {
+    width: 84px; height: 84px;
+    margin: 0 auto 22px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: #fee2e2;
+    font-size: 38px;
+    box-shadow: 0 0 0 8px #fef2f2;
+  }
+
+  .bk-title {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #dc2626;
+  }
+
+  .bk-accent {
+    width: 56px; height: 4px;
+    margin: 14px auto 20px;
+    border-radius: 999px;
+    background: #dc2626;
+  }
+
+  .bk-subtitle { margin: 0; font-size: 22px; font-weight: 600; color: #1f2937; }
+
+  @media (max-width: 480px) {
+    .bk-card { padding: 44px 24px 36px; }
+    .bk-title { font-size: 32px; }
+    .bk-subtitle { font-size: 19px; }
+  }
+</style>
+</head>
+
+<body>
+  <%- include('../partial/nav') %>
+
+  <main class="bk-wrap">
+    <div class="bk-card">
+      <div class="bk-icon">🧳</div>
+
+      <h1 class="bk-title">My Bookings</h1>
+      <div class="bk-accent"></div>
+
+      <h2 class="bk-subtitle">Bookings will appear here</h2>
+    </div>
+  </main>
+</body>
+</html>

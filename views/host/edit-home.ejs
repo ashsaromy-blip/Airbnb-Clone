@@ -1,0 +1,260 @@
+<%- include('../partial/head') %>
+
+<style>
+  body { min-height: 100vh; background: #f3f4f6; }
+
+  .hf-wrap { max-width: 560px; margin: 48px auto 64px; padding: 0 20px; }
+
+  .hf-card {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #f3f4f6;
+    border-radius: 28px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.09);
+    padding: 44px 40px 40px;
+  }
+
+  .hf-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(to right, #dc2626, #fb7185);
+  }
+
+  .hf-head { text-align: center; margin-bottom: 30px; }
+
+  .hf-icon {
+    width: 68px; height: 68px;
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: #fee2e2;
+    font-size: 30px;
+    box-shadow: 0 0 0 7px #fef2f2;
+  }
+
+  .hf-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #111827;
+  }
+
+  .hf-accent {
+    width: 48px; height: 4px;
+    margin: 12px auto 0;
+    border-radius: 999px;
+    background: #dc2626;
+  }
+
+  .hf-form { display: flex; flex-direction: column; gap: 18px; }
+
+  .hf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .hf-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+
+  .hf-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+  }
+
+  .hf-input,
+  .hf-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #111827;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .hf-input::placeholder,
+  .hf-textarea::placeholder { color: #9ca3af; }
+
+  .hf-input:focus,
+  .hf-textarea:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+  }
+
+  .hf-textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
+
+  .hf-file {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 2px dashed #d1d5db;
+    border-radius: 12px;
+    background: #f9fafb;
+    color: #6b7280;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease;
+  }
+
+  .hf-file:hover { border-color: #ef4444; background: #fef2f2; }
+
+  .hf-file::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s ease;
+  }
+
+  .hf-file::file-selector-button:hover { background: #fecaca; }
+
+  .hf-submit {
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+
+  .hf-submit:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(220, 38, 38, 0.3);
+  }
+
+  @media (max-width: 520px) {
+    .hf-card { padding: 36px 22px 32px; }
+    .hf-row { grid-template-columns: 1fr; }
+    .hf-title { font-size: 23px; }
+  }
+</style>
+</head>
+
+<body>
+
+  <%- include('../partial/nav') %>
+
+  <main class="hf-wrap">
+    <div class="hf-card">
+
+      <header class="hf-head">
+        <div class="hf-icon"><%= editing ? '✏️' : '🏡' %></div>
+        <h1 class="hf-title">
+          <%= editing ? "Edit Your Airbnb Here" : "Register Your Home Here" %>
+        </h1>
+        <div class="hf-accent"></div>
+      </header>
+
+      <form
+        action="/host/<%= editing ? 'edit-home' : 'add-home' %>"
+        method="POST"
+        enctype="multipart/form-data"
+        class="hf-form"
+      >
+
+        <input
+          type="hidden"
+          name="_id"
+          value="<%= editing ? home._id : '' %>"
+        />
+
+        <div class="hf-field">
+          <label class="hf-label" for="houseName">House name</label>
+          <input
+            type="text"
+            id="houseName"
+            name="houseName"
+            value="<%= editing ? home.houseName : '' %>"
+            placeholder="Enter the name of your house"
+            class="hf-input"
+          />
+        </div>
+
+        <div class="hf-row">
+          <div class="hf-field">
+            <label class="hf-label" for="price">Price per night (₹)</label>
+            <input
+              type="text"
+              id="price"
+              name="price"
+              value="<%= editing ? home.price : '' %>"
+              placeholder="Price per night"
+              class="hf-input"
+            />
+          </div>
+
+          <div class="hf-field">
+            <label class="hf-label" for="rating">Rating</label>
+            <input
+              type="text"
+              id="rating"
+              name="rating"
+              value="<%= editing ? home.rating : '' %>"
+              placeholder="Rating"
+              class="hf-input"
+            />
+          </div>
+        </div>
+
+        <div class="hf-field">
+          <label class="hf-label" for="location">Location</label>
+          <input
+            type="text"
+            id="location"
+            name="location"
+            value="<%= editing ? home.location : '' %>"
+            placeholder="Location"
+            class="hf-input"
+          />
+        </div>
+
+        <div class="hf-field">
+          <label class="hf-label" for="photo">Photo</label>
+          <input
+            type="file"
+            id="photo"
+            name="photo"
+            accept="image/*"
+            class="hf-file"
+          />
+        </div>
+
+        <div class="hf-field">
+          <label class="hf-label" for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            placeholder="Describe Your Home"
+            class="hf-textarea"><%= editing ? (home.description || '') : '' %></textarea>
+        </div>
+
+        <button type="submit" class="hf-submit">
+          <%= editing ? 'Update Home' : 'Add Home' %>
+        </button>
+
+      </form>
+
+    </div>
+  </main>
+
+</body>
+
+</html>

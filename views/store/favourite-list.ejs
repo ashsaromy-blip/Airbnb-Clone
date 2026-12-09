@@ -1,0 +1,332 @@
+<%- include('../partial/head') %>
+
+<style>
+  body { background: #f9fafb; }
+
+  .fav-wrap {
+    max-width: 1152px;
+    margin: 40px auto;
+    padding: 0 20px 40px;
+  }
+
+  /* Header */
+  .fav-header {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 44px 24px;
+    margin-bottom: 40px;
+    background: #ffffff;
+    border: 1px solid #f3f4f6;
+    border-radius: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .fav-header::before,
+  .fav-header::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.7;
+  }
+
+  .fav-header::before { top: -70px; left: -70px; background: #ffe4e6; }
+  .fav-header::after  { bottom: -70px; right: -70px; background: #fecdd3; }
+
+  .fav-header > * { position: relative; z-index: 1; }
+
+  .fav-pill {
+    display: inline-block;
+    padding: 6px 16px;
+    margin-bottom: 14px;
+    border-radius: 999px;
+    background: #ffe4e6;
+    color: #be123c;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .fav-title {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ef4444;
+  }
+
+  .fav-count {
+    margin: 10px 0 0;
+    font-size: 16px;
+    color: #6b7280;
+  }
+
+  /* Empty state */
+  .fav-empty {
+    text-align: center;
+    padding: 64px 24px;
+    background: #ffffff;
+    border: 2px dashed #fecdd3;
+    border-radius: 24px;
+  }
+
+  .fav-empty-icon { font-size: 48px; }
+
+  .fav-empty p {
+    margin: 12px 0 0;
+    font-size: 18px;
+    color: #4b5563;
+  }
+
+  .fav-explore {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 14px 32px;
+    border-radius: 999px;
+    background: #e11d48;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+
+  .fav-explore:hover {
+    background: #be123c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(225, 29, 72, 0.3);
+  }
+
+  /* Grid */
+  .fav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 32px;
+  }
+
+  /* Card */
+  .fav-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+
+  .fav-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.12);
+  }
+
+  .fav-img-box {
+    position: relative;
+    height: 208px;
+    overflow: hidden;
+    background: #f3f4f6;
+  }
+
+  .fav-img-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+  }
+
+  .fav-card:hover .fav-img-box img { transform: scale(1.08); }
+
+  .fav-img-box::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 80px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
+    pointer-events: none;
+  }
+
+  .fav-heart {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #ef4444;
+    font-size: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  .fav-rating {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #374151;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  .fav-rating span { color: #ef4444; }
+
+  .fav-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px;
+  }
+
+  .fav-name {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1f2937;
+    word-break: break-word;
+  }
+
+  .fav-location {
+    margin: 8px 0 0;
+    color: #4b5563;
+    word-break: break-word;
+  }
+
+  .fav-price-row {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed #e5e7eb;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  .fav-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ef4444;
+  }
+
+  .fav-night {
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  .fav-actions { margin-top: auto; padding-top: 20px; }
+
+  .fav-remove {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: #ffe4e6;
+    color: #be123c;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+
+  .fav-remove:hover {
+    background: #fecdd3;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 600px) {
+    .fav-title { font-size: 26px; }
+    .fav-header { padding: 32px 18px; }
+  }
+</style>
+</head>
+<body>
+  <%- include('../partial/nav') %>
+
+  <main class="fav-wrap">
+
+    <!-- Header -->
+    <section class="fav-header">
+      <span class="fav-pill">♥ Saved stays</span>
+      <h2 class="fav-title">Here are your favourites</h2>
+      <% if (favouriteHomes && favouriteHomes.length > 0) { %>
+        <p class="fav-count">
+          <%= favouriteHomes.length %> <%= favouriteHomes.length === 1 ? 'home' : 'homes' %> saved
+        </p>
+      <% } %>
+    </section>
+
+    <% if (!favouriteHomes || favouriteHomes.length === 0) { %>
+
+      <div class="fav-empty">
+        <div class="fav-empty-icon">♡</div>
+        <p>You haven't added any favourites yet.</p>
+
+        <a href="/homes" class="fav-explore">Explore Homes</a>
+      </div>
+
+    <% } else { %>
+
+      <div class="fav-grid">
+
+        <% favouriteHomes.forEach(home => { %>
+
+          <div class="fav-card">
+
+            <!-- Home Image -->
+            <div class="fav-img-box">
+              <span class="fav-heart">♥</span>
+              <span class="fav-rating"><span>★</span> <%= home.rating %></span>
+              <img
+                src="<%= home.photo || home.photoUrl %>"
+                alt="<%= home.houseName %>"
+                onerror="this.onerror=null; this.src='/images/house6.png';"
+              />
+            </div>
+
+            <!-- Home Details -->
+            <div class="fav-body">
+
+              <h3 class="fav-name"><%= home.houseName %></h3>
+
+              <p class="fav-location">📍 <%= home.location %></p>
+
+              <!-- Price -->
+              <div class="fav-price-row">
+                <span class="fav-price">₹<%= home.price %></span>
+                <span class="fav-night">/ night</span>
+              </div>
+
+              <!-- Remove Favourite Button -->
+              <div class="fav-actions">
+                <form action="/favourites/delete/<%= home._id %>" method="POST">
+                  <button type="submit" class="fav-remove">
+                    ♥ Remove from Favourites
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+
+        <% }) %>
+
+      </div>
+
+    <% } %>
+
+  </main>
+</body>
+</html>

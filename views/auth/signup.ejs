@@ -1,0 +1,446 @@
+<%- include('../partial/head') %>
+
+<!-- Font Awesome Icons -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(135deg, #fff5f6, #f8fafc);
+    margin: 0;
+    font-family: "Figtree", Arial, sans-serif;
+  }
+
+  .login-page {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+
+  .login-page::before,
+  .login-page::after {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .login-page::before { top: -90px; left: -90px; background: #fff0f3; }
+  .login-page::after  { bottom: -110px; right: -90px; background: #ffd6de; }
+
+  .login-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border: 1px solid #f3f4f6;
+    border-radius: 24px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.10);
+    padding: 44px 36px 36px;
+    overflow: hidden;
+  }
+
+  .login-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(135deg, #ff385c, #e31c5f);
+  }
+
+  .signup-icon {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    background: #fff0f3;
+    color: #ff385c;
+    border-radius: 50%;
+    font-size: 28px;
+    box-shadow: 0 0 0 8px #fff7f8;
+  }
+
+  .login-title {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #222222;
+    text-align: center;
+    margin: 0 0 8px;
+  }
+
+  .login-subtitle {
+    text-align: center;
+    color: #777777;
+    font-size: 14px;
+    margin: 0 0 28px;
+    line-height: 1.6;
+  }
+
+  /* Two-column row for first / last name */
+  .name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .input-wrapper {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .input-wrapper > i.lead {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999999;
+    font-size: 15px;
+    transition: color .2s ease;
+  }
+
+  .input-wrapper:focus-within > i.lead { color: #ff385c; }
+
+  .login-input {
+    display: block;
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    margin: 0;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .login-input::placeholder { color: #aaaaaa; }
+
+  .login-input:focus {
+    border-color: #ff385c;
+    box-shadow: 0 0 0 4px rgba(255, 56, 92, 0.10);
+  }
+
+  .login-input.has-toggle { padding-right: 48px; }
+
+  .toggle-pass {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #999999;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  .toggle-pass:hover { background: #fff0f3; color: #ff385c; }
+
+  .login-group { margin: 24px 0; }
+
+  .login-label {
+    display: block;
+    color: #333333;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+
+  .login-label i { color: #ff385c; margin-right: 6px; }
+
+  .login-options { display: flex; gap: 14px; }
+
+  .login-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    padding: 14px 16px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #444444;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+
+  .login-option:hover {
+    border-color: #ffb3c0;
+    transform: translateY(-1px);
+  }
+
+  .login-option:has(input:checked) {
+    border-color: #ff385c;
+    background: #fff3f5;
+    color: #e31c5f;
+    box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.08);
+  }
+
+  .login-option input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #ff385c;
+    cursor: pointer;
+  }
+
+  .login-option i { color: #ff385c; }
+
+  .terms-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #fafafa;
+    color: #555555;
+    font-size: 13px;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .terms-option input {
+    width: 17px;
+    height: 17px;
+    margin-top: 1px;
+    accent-color: #ff385c;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .terms-option a { color: #ff385c; font-weight: 600; text-decoration: none; }
+  .terms-option a:hover { text-decoration: underline; }
+
+  .login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #ff385c, #e31c5f);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(255, 56, 92, 0.30);
+  }
+
+  .login-btn:active { transform: translateY(0); }
+
+  .login-footer {
+    text-align: center;
+    margin-top: 22px;
+    color: #777777;
+    font-size: 14px;
+  }
+
+  .login-footer a { color: #ff385c; font-weight: 700; text-decoration: none; }
+  .login-footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 480px) {
+    .login-card { padding: 36px 20px 28px; }
+    .login-title { font-size: 25px; }
+    .name-row { grid-template-columns: 1fr; gap: 0; }
+    .login-options { gap: 8px; }
+    .login-option { padding: 12px 10px; }
+  }
+</style>
+
+</head>
+
+<body>
+  <%- include('../partial/nav') %>
+
+  <main class="login-page">
+    <div class="login-card">
+
+      <div class="signup-icon">
+        <i class="fa-solid fa-user-plus"></i>
+      </div>
+
+      <h1 class="login-title">Create your account</h1>
+      <p class="login-subtitle">
+        Join us and start your Airbnb journey.
+      </p>
+
+      <form action="/signup" method="POST" autocomplete="off">
+
+        <%- include('../partial/errors') %>
+
+        <div class="name-row">
+          <!-- First Name -->
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user lead"></i>
+            <input
+              type="text"
+              name="firstName"
+              placeholder="First name"
+              value="<%= oldInput ? oldInput.firstName : '' %>"
+              autocomplete="off"
+              class="login-input"
+              required
+            />
+          </div>
+
+          <!-- Last Name -->
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user lead"></i>
+            <input
+              type="text"
+              name="lastName"
+              placeholder="Last name"
+              value="<%= oldInput ? oldInput.lastName : '' %>"
+              autocomplete="off"
+              class="login-input"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="input-wrapper">
+          <i class="fa-regular fa-envelope lead"></i>
+          <input
+            type="email"
+            name="email"
+            placeholder="Email address"
+            value="<%= oldInput ? oldInput.email : '' %>"
+            autocomplete="off"
+            class="login-input"
+            required
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="input-wrapper">
+          <i class="fa-solid fa-lock lead"></i>
+          <input
+            type="password"
+            name="password"
+            placeholder="Create password"
+            autocomplete="new-password"
+            class="login-input has-toggle"
+            required
+          />
+          <button type="button" class="toggle-pass" aria-label="Show password">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="input-wrapper">
+          <i class="fa-solid fa-shield-halved lead"></i>
+          <input
+            type="password"
+            name="confirmpassword"
+            placeholder="Confirm password"
+            autocomplete="new-password"
+            class="login-input has-toggle"
+            required
+          />
+          <button type="button" class="toggle-pass" aria-label="Show password">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+
+        <!-- User Type -->
+        <div class="login-group">
+          <p class="login-label">
+            <i class="fa-solid fa-users"></i>
+            How will you use Airbnb?
+          </p>
+
+          <div class="login-options">
+            <label class="login-option">
+              <input type="radio" name="userType" value="guest" required />
+              <i class="fa-solid fa-suitcase"></i>
+              <span>Guest</span>
+            </label>
+
+            <label class="login-option">
+              <input type="radio" name="userType" value="host" />
+              <i class="fa-solid fa-house"></i>
+              <span>Host</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="login-group">
+          <label class="terms-option">
+            <input type="checkbox" name="termsAccepted" required />
+            <span>
+              I agree to the
+              <a href="/terms" target="_blank">Terms &amp; Conditions</a>.
+            </span>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="login-btn">
+          <i class="fa-solid fa-user-plus"></i>
+          Create Account
+        </button>
+
+      </form>
+
+      <div class="login-footer">
+        Already have an account?
+        <a href="/login">Sign in</a>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll(".toggle-pass").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = btn.parentElement.querySelector("input");
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.innerHTML = show
+          ? '<i class="fa-regular fa-eye-slash"></i>'
+          : '<i class="fa-regular fa-eye"></i>';
+        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      });
+    });
+  </script>
+</body>
+</html>

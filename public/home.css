@@ -1,0 +1,51 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f7f7;
+  color: #222;
+}
+
+/* Header */
+header {
+  background-color: #ff385c;
+  padding: 25px 60px;
+  text-align: left;
+}
+
+header h1 {
+  color: white;
+  font-size: 32px;
+}
+/* Main section */
+main {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+main h1 {
+  font-size: 40px;
+  margin-bottom: 30px;
+}
+
+/* Add Home button */
+main a {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #ff385c;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+main a:hover {
+  background-color: #e31c5f;
+  transform: scale(1.03);
+}
